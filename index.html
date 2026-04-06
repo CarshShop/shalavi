@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Elite Escort | Премиум эскорт агентство Москва</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #070707;
+      color: #e5e5e5;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Montserrat', 'Poppins', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      text-rendering: optimizeSpeed;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: #c9a03d; border-radius: 10px; }
+
+    header {
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(201, 160, 61, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: clamp(20px, 5vw, 30px);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, #e6b85e, #c9a03d, #aa7c2c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      cursor: pointer;
+    }
+    .logo span {
+      font-size: 10px;
+      color: #c9a03d;
+      letter-spacing: 1.5px;
+    }
+
+    .badge {
+      background: rgba(201, 160, 61, 0.12);
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid rgba(201, 160, 61, 0.5);
+      white-space: nowrap;
+    }
+
+    .cards {
+      max-width: 1400px;
+      margin: 32px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #101010, #0a0a0a);
+      border-radius: 28px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.2s;
+      border: 1px solid #222;
+      position: relative;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(201,160,61,0.06), transparent);
+      pointer-events: none;
+    }
+    .card:active {
+      transform: scale(0.98);
+    }
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-6px);
+        border-color: #c9a03d;
+        box-shadow: 0 20px 35px rgba(201, 160, 61, 0.15);
+      }
+    }
+
+    .photo {
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+    }
+    @media (hover: hover) {
+      .card:hover .photo {
+        transform: scale(1.02);
+      }
+    }
+
+    .card-body {
+      padding: 18px 18px 22px;
+    }
+    .card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #f5e2c6;
+    }
+    .card-info {
+      color: #9e9e9e;
+      font-size: 12px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .rating-stars {
+      color: #e6b85e;
+      font-size: 12px;
+      margin: 6px 0;
+      letter-spacing: 1px;
+    }
+    .card-price {
+      color: #e6b85e;
+      font-size: 20px;
+      font-weight: 700;
+      display: inline-block;
+      border-bottom: 1px dashed rgba(201, 160, 61, 0.5);
+    }
+
+    .model-page {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201, 160, 61, 0.1);
+      border: 1px solid rgba(201, 160, 61, 0.4);
+      padding: 8px 18px;
+      border-radius: 40px;
+      color: #e6b85e;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 20px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .back-button:active {
+      background: #c9a03d;
+      color: #0a0a0a;
+    }
+
+    .model-container {
+      background: #0c0c0c;
+      border-radius: 32px;
+      border: 1px solid rgba(201, 160, 61, 0.3);
+      overflow: hidden;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.5);
+    }
+
+    .model-gallery {
+      display: flex;
+      gap: 10px;
+      padding: 18px;
+      background: #060606;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-bottom: 1px solid #1c1c1c;
+    }
+    .model-gallery img {
+      width: calc(33.33% - 8px);
+      min-width: 110px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 2px solid #2a2a2a;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .model-gallery img:active {
+      transform: scale(0.98);
+      border-color: #c9a03d;
+    }
+    @media (hover: hover) {
+      .model-gallery img:hover {
+        border-color: #c9a03d;
+        transform: scale(1.02);
+      }
+    }
+
+    .model-info {
+      padding: 22px;
+    }
+
+    .model-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #1f1f1f;
+      padding-bottom: 16px;
+    }
+    .model-name {
+      font-size: 34px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5e2c6, #c9a03d);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .tg-header-btn {
+      background: linear-gradient(95deg, #0088cc, #2b9eff);
+      border: none;
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tg-header-btn:active {
+      transform: scale(0.96);
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .detail-card {
+      background: #111111;
+      padding: 12px 14px;
+      border-radius: 20px;
+      border: 1px solid #252525;
+    }
+    .detail-card .label {
+      font-size: 10px;
+      color: #e6b85e;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .detail-card .value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f0f0f0;
+    }
+
+    .prices-block {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .price-item {
+      background: #0e0e0e;
+      border: 1px solid #c9a03d;
+      border-radius: 28px;
+      padding: 10px 16px;
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+    }
+    .price-item .title {
+      font-size: 11px;
+      color: #aaa;
+    }
+    .price-item .amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: #e6b85e;
+    }
+
+    .services-block {
+      background: #0e0e0e;
+      border-radius: 26px;
+      padding: 18px;
+      margin: 20px 0;
+      border: 1px solid #1e1e1e;
+    }
+    .services-block h3 {
+      color: #e6b85e;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+    .services-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .service-tag {
+      background: #1c1c1c;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      color: #e6d5b8;
+    }
+    .service-tag::before {
+      content: "◆";
+      margin-right: 6px;
+      font-size: 9px;
+      color: #c9a03d;
+    }
+
+    .about-text {
+      background: #0e0e0e;
+      padding: 18px;
+      border-radius: 26px;
+      margin: 20px 0;
+      border-left: 4px solid #c9a03d;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #cfcfcf;
+    }
+
+    .reviews-section {
+      background: #0b0b0b;
+      border-radius: 26px;
+      padding: 16px;
+      margin: 20px 0;
+      border: 1px solid #202020;
+    }
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .reviews-header h3 {
+      color: #e6b85e;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .toggle-icon {
+      font-size: 20px;
+      color: #e6b85e;
+      transition: transform 0.2s;
+    }
+    .reviews-collapse {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .reviews-collapse.open {
+      max-height: 800px;
+      overflow-y: auto;
+      transition: max-height 0.55s ease-in-out;
+    }
+    .review-card {
+      background: #121212;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 14px;
+      border-left: 3px solid #c9a03d;
+    }
+    .review-author {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #e6d5b8;
+      font-size: 13px;
+    }
+    .review-text {
+      color: #b0b0b0;
+      font-size: 13px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .review-date {
+      font-size: 10px;
+      color: #6f6f6f;
+    }
+
+    .fullscreen-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.98);
+      backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      cursor: pointer;
+    }
+    .fullscreen-modal img {
+      max-width: 92vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 20px;
+      box-shadow: 0 0 35px rgba(201, 160, 61, 0.4);
+      animation: fadeZoom 0.2s ease;
+    }
+    @keyframes fadeZoom {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .close-fullscreen {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 34px;
+      color: white;
+      cursor: pointer;
+      background: rgba(201,160,61,0.2);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .close-fullscreen:active {
+      background: #c9a03d;
+      transform: scale(0.94);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .cards { padding: 0 12px; gap: 18px; margin: 24px auto; }
+      .photo { height: 270px; }
+      .model-name { font-size: 28px; }
+      .model-gallery img { height: 130px; min-width: 100px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .model-header { flex-direction: column; align-items: flex-start; }
+      .price-item .amount { font-size: 18px; }
+      .model-info { padding: 16px; }
+      .close-fullscreen { top: 12px; right: 16px; width: 42px; height: 42px; font-size: 28px; }
+      .back-button { margin-bottom: 16px; }
+      .badge { font-size: 9px; padding: 4px 10px; }
+    }
+
+    @media (max-width: 480px) {
+      .card h3 { font-size: 20px; }
+      .card-info { font-size: 11px; gap: 8px; }
+      .model-gallery { gap: 8px; padding: 12px; }
+      .model-gallery img { width: calc(33.33% - 6px); height: 115px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo">
+      <h1 id="logo">✦ ELITE ESCORT</h1>
+      <span>MOSCOW</span>
+    </div>
+    <div class="badge">Премиум эскорт • VIP сопровождение</div>
+  </div>
+</header>
+
+<div id="homePage">
+  <div id="cards" class="cards"></div>
+</div>
+
+<div id="modelPage" class="model-page hidden">
+  <div class="back-button" id="backToHomeBtn">← На главную</div>
+  <div class="model-container" id="modelContainer"></div>
+</div>
+
+<div id="fullscreenModal" class="fullscreen-modal">
+  <div class="close-fullscreen" id="closeFullscreen">✕</div>
+  <img id="fullscreenImage" src="" alt="Полноразмерное фото">
+</div>
+
+<script>
+  // ==================== СТАТИЧНЫЕ УНИКАЛЬНЫЕ ОТЗЫВЫ ДЛЯ КАЖДОЙ МОДЕЛИ (не генерируются заново) ====================
+  // каждая модель получает фиксированный массив отзывов с рейтингом, текстом, датой
+  const staticReviewsMap = {
+    anna: [
+      { author: "Александр", rating: 5, text: "Анна — великолепная спутница, интеллигентна и красива. Вечер прошёл на высшем уровне.", date: "15.03.2025" },
+      { author: "Дмитрий", rating: 5, text: "Очень стильная и тактичная. Рекомендую для деловых ужинов.", date: "02.04.2025" },
+      { author: "Максим", rating: 4, text: "Всё достойно, спасибо, но немного не совпали ожидания по общению.", date: "20.02.2025" }
+    ],
+    alina: [
+      { author: "Артемий", rating: 5, text: "Алисия – богиня! Очень нежная и заботливая. Обязательно повторю.", date: "10.03.2025" },
+      { author: "Владислав", rating: 5, text: "Шикарная блондинка, превосходный сервис, пунктуальна.", date: "25.01.2025" }
+    ],
+    sofia: [
+      { author: "Кирилл", rating: 5, text: "Роскошная, высокая, модельная внешность. Очень приятная в общении.", date: "05.04.2025" },
+      { author: "Роман", rating: 5, text: "София великолепна, премиум уровень.", date: "18.03.2025" },
+      { author: "Никита", rating: 4, text: "Отлично, но цена кусается, хотя качество на высоте.", date: "01.02.2025" }
+    ],
+    victoria: [
+      { author: "Михаил", rating: 5, text: "Виктория — умная и страстная. Лучшая для длительного вечера.", date: "12.03.2025" },
+      { author: "Александр", rating: 5, text: "Отличное сочетание красоты и интеллекта.", date: "28.02.2025" },
+      { author: "Дмитрий", rating: 5, text: "Прекрасная собеседница, все пожелания учтены.", date: "22.01.2025" }
+    ],
+    margo: [
+      { author: "Максим", rating: 5, text: "Марго — элитная леди, великолепный вкус, прекрасное сопровождение.", date: "30.03.2025" },
+      { author: "Артемий", rating: 5, text: "VIP уровень, очень рекомендую для статусных мероприятий.", date: "14.02.2025" }
+    ],
+    eva: [
+      { author: "Кирилл", rating: 5, text: "Эва молодая и нежная, подарила лёгкость и романтику.", date: "07.04.2025" },
+      { author: "Владислав", rating: 4, text: "Милая, но немного стеснительна в начале, потом раскрылась.", date: "19.03.2025" },
+      { author: "Никита", rating: 5, text: "Чудесная, искренняя. Провели время незабываемо.", date: "10.02.2025" }
+    ],
+    polina: [
+      { author: "Роман", rating: 5, text: "Полина позитивная, задорная. Очень весёлая и энергичная.", date: "25.03.2025" },
+      { author: "Михаил", rating: 5, text: "Эксперименты удались, общительная и красивая.", date: "05.03.2025" }
+    ],
+    veronika: [
+      { author: "Александр", rating: 5, text: "Вероника — эффектная брюнетка с шикарными формами. Топ!", date: "01.04.2025" },
+      { author: "Дмитрий", rating: 5, text: "Очень харизматичная, остался под впечатлением.", date: "12.02.2025" },
+      { author: "Артемий", rating: 4, text: "Всё отлично, но ожидал чуть более раскрепощённого общения.", date: "20.01.2025" }
+    ]
+  };
+
+  // Базовые данные моделей (без отзывов)
+  const modelsConfig = [
+    { id: 'anna', name: 'Анна', age: 22, height: 173, hair: 'брюнетка', breast: '3',
+      about: 'Модельная внешность, образование, светские манеры. Идеальна для статусных мероприятий.',
+      services: ['Классика', 'GFE', 'Эскорт', 'Массаж', 'Дуэт'],
+      price1: '25000', price2: '42000', priceNight: '95000', telegram: 'https://t.me/anna_elite' },
+    { id: 'alina', name: 'Алисия', age: 23, height: 168, hair: 'блондинка', breast: '2',
+      about: 'Изысканная блондинка, великолепное чувство стиля, для романтики и отдыха.',
+      services: ['Классика', 'GFE', 'Оральный', 'Массаж', 'Выезд'],
+      price1: '20000', price2: '35000', priceNight: '80000', telegram: 'https://t.me/alicia_beauty' },
+    { id: 'sofia', name: 'София', age: 24, height: 175, hair: 'шатенка', breast: '4',
+      about: 'Роскошная высокая модель, идеальные пропорции. Для взыскательных джентльменов.',
+      services: ['Классика', 'Анальный', 'Дуэт', 'Эскорт', 'Ночь'],
+      price1: '28000', price2: '48000', priceNight: '110000', telegram: 'https://t.me/sofia_lux' },
+    { id: 'victoria', name: 'Виктория', age: 25, height: 170, hair: 'русая', breast: '3',
+      about: 'Интеллектуальная, страстная. Прекрасная собеседница и спутница.',
+      services: ['Классика', 'GFE', 'Минет', 'Массаж', 'Эскорт'],
+      price1: '22000', price2: '38000', priceNight: '88000', telegram: 'https://t.me/victoria_esc' },
+    { id: 'margo', name: 'Марго', age: 26, height: 172, hair: 'брюнетка', breast: '3',
+      about: 'Элегантная, опытная. VIP сопровождение, деловые ужины, путешествия.',
+      services: ['Классика', 'GFE', 'Эскорт', 'Ночь'],
+      price1: '27000', price2: '45000', priceNight: '100000', telegram: 'https://t.me/margo_elite' },
+    { id: 'eva', name: 'Эва', age: 21, height: 166, hair: 'блондинка', breast: '2',
+      about: 'Юная, нежная, романтичная. Подарит лёгкость и влюблённость.',
+      services: ['Классика', 'GFE', 'Поцелуи', 'Массаж'],
+      price1: '19000', price2: '32000', priceNight: '75000', telegram: 'https://t.me/eva_lux' },
+    { id: 'polina', name: 'Полина', age: 22, height: 169, hair: 'шатенка', breast: '3',
+      about: 'Позитивная, яркая, с отличным чувством юмора. Любит эксперименты.',
+      services: ['Классика', 'GFE', 'Позы', 'Дуэт', 'Выезд'],
+      price1: '21000', price2: '36000', priceNight: '85000', telegram: 'https://t.me/polina_esc' },
+    { id: 'veronika', name: 'Вероника', age: 24, height: 174, hair: 'брюнетка', breast: '4',
+      about: 'Эффектная модель с формами, харизма и утончённость.',
+      services: ['Классика', 'Анальный', 'Дуэт', 'Ночь', 'Эскорт'],
+      price1: '26000', price2: '44000', priceNight: '105000', telegram: 'https://t.me/veronika_vip' }
+  ];
+
+  // Привязываем статичные отзывы и вычисляем средний рейтинг для каждой модели
+  const models = modelsConfig.map(model => {
+    const reviews = staticReviewsMap[model.id] || []; // если вдруг нет — пустой массив
+    const totalRating = reviews.reduce((sum, r) => sum + r.rating, 0);
+    const avgRating = reviews.length ? parseFloat((totalRating / reviews.length).toFixed(1)) : 5.0;
+    // фото по стандарту /models/имя/1.jpg и т.д.
+    const photos = [
+      `models/${model.id}/1.jpg`,
+      `models/${model.id}/2.jpg`,
+      `models/${model.id}/3.jpg`
+    ];
+    return { ...model, reviews, avgRating, photos };
+  });
+
+  // ==================== DOM элементы ====================
+  const homePage = document.getElementById('homePage');
+  const modelPageDiv = document.getElementById('modelPage');
+  const modelContainer = document.getElementById('modelContainer');
+  const cardsContainer = document.getElementById('cards');
+  const backBtn = document.getElementById('backToHomeBtn');
+  const logo = document.getElementById('logo');
+  const fullscreenModal = document.getElementById('fullscreenModal');
+  const fullscreenImage = document.getElementById('fullscreenImage');
+  const closeFullscreen = document.getElementById('closeFullscreen');
+
+  // полноэкранный просмотр фото
+  function openFullscreen(imgSrc) {
+    fullscreenImage.src = imgSrc;
+    fullscreenModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeFullscreenModal() {
+    fullscreenModal.style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  closeFullscreen.addEventListener('click', closeFullscreenModal);
+  fullscreenModal.addEventListener('click', (e) => {
+    if (e.target === fullscreenModal) closeFullscreenModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && fullscreenModal.style.display === 'flex') closeFullscreenModal();
+  });
+
+  function showHome() {
+    homePage.classList.remove('hidden');
+    modelPageDiv.classList.add('hidden');
+    window.history.pushState({ page: 'home' }, '', '/');
+    document.title = 'Elite Escort | Премиум эскорт Москва';
+  }
+
+  function renderModelPage(model) {
+    const starDisplay = '★'.repeat(Math.floor(model.avgRating)) + '☆'.repeat(5 - Math.floor(model.avgRating));
+    const servicesHtml = model.services.map(s => `<span class="service-tag">${s}</span>`).join('');
+    const reviewsHtml = model.reviews.map(rev => {
+      const revStars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+      return `
+        <div class="review-card">
+          <div class="review-author">
+            <span>${rev.author}</span>
+            <span style="color:#e6b85e;">${revStars}</span>
+          </div>
+          <div class="review-text">${rev.text}</div>
+          <div class="review-date">${rev.date}</div>
+        </div>
+      `;
+    }).join('');
+    const galleryHtml = model.photos.map(src => `<img src="${src}" data-full="${src}" alt="${model.name}" loading="lazy">`).join('');
+    
+    const html = `
+      <div class="model-gallery" id="modelGallery">${galleryHtml}</div>
+      <div class="model-info">
+        <div class="model-header">
+          <div class="model-name">${model.name}</div>
+          <button class="tg-header-btn" id="tgHeaderBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M9.417 15.181l-.397 5.584c.598.166 1.196-.082 1.5-.5l2.5-3.5 5.5 4.5c.5.5 1.5.5 2-.5l7-13c.5-.5-.5-1.5-1.5-1L3 8.5c-.5.5-.5 1.5 0 2l6.417 4.681z"/></svg>
+            Telegram
+          </button>
+        </div>
+        <div class="details-grid">
+          <div class="detail-card"><div class="label">Возраст</div><div class="value">${model.age} лет</div></div>
+          <div class="detail-card"><div class="label">Рост</div><div class="value">${model.height} см</div></div>
+          <div class="detail-card"><div class="label">Волосы</div><div class="value">${model.hair}</div></div>
+          <div class="detail-card"><div class="label">Бюст</div><div class="value">${model.breast} размер</div></div>
+        </div>
+        <div class="prices-block">
+          <div class="price-item"><div class="title">1 час</div><div class="amount">${model.price1} ₽</div></div>
+          <div class="price-item"><div class="title">2 часа</div><div class="amount">${model.price2} ₽</div></div>
+          <div class="price-item"><div class="title">Ночь</div><div class="amount">${model.priceNight} ₽</div></div>
+        </div>
+        <div class="services-block"><h3>💎 Эксклюзивные услуги</h3><div class="services-list">${servicesHtml}</div></div>
+        <div class="about-text">${model.about}</div>
+        <div class="reviews-section">
+          <div class="reviews-header" id="reviewsToggle">
+            <h3>📝 Отзывы <span style="font-size:13px;">(${model.reviews.length})</span> ★ ${model.avgRating.toFixed(1)} ${starDisplay}</h3>
+            <span class="toggle-icon" id="toggleIcon">▶</span>
+          </div>
+          <div class="reviews-collapse" id="reviewsCollapse">${reviewsHtml}</div>
+        </div>
+      </div>
+    `;
+    modelContainer.innerHTML = html;
+    
+    // Галерея с кликом
+    document.querySelectorAll('#modelGallery img').forEach(img => {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openFullscreen(img.getAttribute('data-full') || img.src);
+      });
+    });
+    const tgBtn = document.getElementById('tgHeaderBtn');
+    if (tgBtn) tgBtn.addEventListener('click', () => window.open(model.telegram, '_blank'));
+    
+    // управление раскрытием отзывов
+    const collapse = document.getElementById('reviewsCollapse');
+    const icon = document.getElementById('toggleIcon');
+    const toggle = document.getElementById('reviewsToggle');
+    let openState = false;
+    if (collapse) collapse.classList.remove('open');
+    if (icon) icon.innerHTML = '▶';
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        if (openState) {
+          collapse.classList.remove('open');
+          icon.innerHTML = '▶';
+        } else {
+          collapse.classList.add('open');
+          icon.innerHTML = '▼';
+        }
+        openState = !openState;
+      });
+    }
+  }
+
+  function showModelPage(model) {
+    renderModelPage(model);
+    homePage.classList.add('hidden');
+    modelPageDiv.classList.remove('hidden');
+    window.history.pushState({ page: 'model', modelId: model.id }, '', `/model/${model.id}`);
+    document.title = `${model.name} | Elite Escort`;
+  }
+
+  function renderCards() {
+    cardsContainer.innerHTML = '';
+    models.forEach(model => {
+      const starShort = '★'.repeat(Math.floor(model.avgRating)) + '☆'.repeat(5 - Math.floor(model.avgRating));
+      const card = document.createElement('div');
+      card.className = 'card';
+      // обрабатываем возможную ошибку фото — если нет, будет фон, но в демо всё ок
+      card.innerHTML = `
+        <div class="photo" style="background-image: url('${model.photos[0]}'); background-size: cover; background-position: center;"></div>
+        <div class="card-body">
+          <h3>${model.name}</h3>
+          <div class="card-info">${model.age} лет • ${model.height} см • ${model.hair}</div>
+          <div class="rating-stars">${starShort} ${model.avgRating}</div>
+          <div class="card-price">${model.price1} ₽ / час</div>
+        </div>
+      `;
+      card.addEventListener('click', () => showModelPage(model));
+      cardsContainer.appendChild(card);
+    });
+  }
+
+  // Обработка истории браузера
+  window.addEventListener('popstate', (e) => {
+    if (e.state?.page === 'model') {
+      const found = models.find(m => m.id === e.state.modelId);
+      found ? showModelPage(found) : showHome();
+    } else showHome();
+  });
+  backBtn.addEventListener('click', showHome);
+  logo.addEventListener('click', showHome);
+  
+  renderCards();
+  showHome();
+</script>
+</body>
+</html>
